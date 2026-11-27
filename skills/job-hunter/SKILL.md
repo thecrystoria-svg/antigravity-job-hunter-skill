@@ -25,7 +25,7 @@ Do **NOT** open job boards or apply to anything until you have completed onboard
 
 ### Step 1 — Request & Audit the User's Resume
 1. Ask the user to provide their resume (local PDF/DOCX path, pasted text, or tell you it is already uploaded on Naukri/LinkedIn so you can inspect it read-only).
-2. If the user has **multiple resumes** (e.g., one for *Chief of Staff / Operations* and one for *Credit / Finance*), ask for all of them and record which role types map to which resume.
+2. If the user has **multiple resumes** (e.g., one for *Operations / Strategy* and one for *Finance / Domain*), ask for all of them and record which role types map to which resume.
 3. Deliver a **factual, no-sugar-coating Resume & Profile Audit**:
    - Exact years of experience, domain strengths, and certifications actually held vs. missing.
    - Formatting/ATS issues (e.g., 2-page overflow, missing metrics, conflicting keywords).
@@ -33,10 +33,10 @@ Do **NOT** open job boards or apply to anything until you have completed onboard
 
 ### Step 2 — Ask Onboarding Questions (Skip Only What User Already Stated)
 Ask the user concisely for any missing items from this checklist:
-1. **Target Roles & Exclusions:** Exact titles/domains to target AND roles/domains to exclude (e.g., "exclude pure field sales", "exclude credit underwriting").
-2. **Locations & Work Mode:** Target cities, Remote (India vs Global/Foreign MNCs), Hybrid/On-site.
-3. **Compensation Floor:** Minimum CTC (e.g., `12 LPA`). Confirm whether to verify `"Not Disclosed"` salaries via AmbitionBox/market benchmarks before applying.
-4. **Company Filter:** Large MNCs / established corporates only, or startups too? Any **blocked companies** (e.g., "Do not apply to Bajaj")?
+1. **Target Roles & Exclusions:** Exact titles/domains to target AND roles/domains to exclude (e.g., "exclude pure field sales").
+2. **Locations & Work Mode:** Target cities, Remote (Domestic vs Global/International), Hybrid/On-site.
+3. **Compensation Floor:** Minimum CTC/salary. Confirm whether to verify `"Not Disclosed"` salaries via AmbitionBox/market benchmarks before applying.
+4. **Company Filter:** Large MNCs / established corporates only, or startups too? Any **blocked companies** (e.g., "Do not apply to `<Company X>`")?
 5. **Truthful Screening Defaults (used on Easy Apply / Naukri chatbots):**
    - Total Experience (years/months)
    - Current CTC & Expected CTC
