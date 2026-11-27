@@ -67,10 +67,10 @@ Save confirmed answers in a local scratch/profile note (`profile.md`) for the se
 
 ## Phase 3: Parallel Multi-Subagent Execution & Low-Token Mode
 
-To run faster while keeping token usage low, split independent work across parallel subagents (using `Model: "flash"` for browser workers) so raw page DOMs never bloat the Lead Agent's context:
+To run faster while keeping token usage low, split independent work across parallel subagents using the **user's selected model** (currently **Gemini 4 Hydrogen (Medium)** is recommended, or any available model the user chooses) so raw page DOMs never bloat the Lead Agent's context:
 
-1. **Worker A (`browser`, `flash`) — LinkedIn Jobs & Easy Apply:** Runs `Past 24h` / `Past Week` job searches, reads full JDs, executes sequential Easy Apply, and captures Hiring Team profiles + JD emails.
-2. **Worker B (`browser`, `flash`) — Naukri.com & AmbitionBox (when Naukri is enabled):** Runs on a separate origin (`naukri.com` / `ambitionbox.com`) in parallel with Worker A with zero LinkedIn tab collision.
+1. **Worker A (`browser`) — LinkedIn Jobs & Easy Apply:** Runs `Past 24h` / `Past Week` job searches, reads full JDs, executes sequential Easy Apply, and captures Hiring Team profiles + JD emails.
+2. **Worker B (`browser`) — Naukri.com & AmbitionBox (when Naukri is enabled):** Runs on a separate origin (`naukri.com` / `ambitionbox.com`) in parallel with Worker A with zero LinkedIn tab collision.
 3. **Worker C (HR Email & Post Miner):** Searches LinkedIn **Posts** (`"hiring" <role> <city> "@"` / `"<company>" "hr" OR "talent" "@"`) and public company pages for HR email IDs of every matching/relevant company—especially External-Pending companies. Never fabricate unverified emails; if no public email exists, log the recruiter's LinkedIn profile URL.
    - *Note:* Avoid running two `browser` subagents aggressively on the same domain (`linkedin.com`) at the exact same second to prevent tab collisions or rate-limits; run LinkedIn Posts mining either via `search_web` in parallel or immediately after/between Job batches.
 4. **Lead Agent (Orchestrator):** Holds only compact JSON summaries, enforces the **Zero-Guessing Pause**, and runs `scripts/generate_report.py` to build the `.xlsx` workbook.

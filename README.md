@@ -28,7 +28,7 @@ Most LinkedIn and Naukri automation scripts **blindly mass-apply** to every keyw
 - **LinkedIn Job Search & Fast Easy Apply:** Handles LinkedIn `geoId` city targeting, Remote workplace filters, fresh-tab SPA recovery, multi-resume switching, and sequential Easy Apply submission.
 - **Naukri.com Direct Apply & Salary Verification:** Waits for SPA hydration, checks `"Not Disclosed"` salaries against AmbitionBox/Naukri insights, and prevents HTTP `401` chatbot rate limits.
 - **HR Email, LinkedIn Posts & External Lead Extraction:** Automatically sweeps LinkedIn **Posts** (`"hiring ... @"`) + JD/Hiring Team cards to capture direct HR emails and recruiter LinkedIn URLs for relevant companies, plus logs External-Apply MNC roles as `External - Pending`.
-- **Parallel Multi-Subagent Execution (Low-Token & Fast):** Splits LinkedIn Jobs (`flash`), Naukri/AmbitionBox (`flash`), and HR email/post lookups across parallel workers so raw DOMs stay out of the main context window, while Python `generate_report.py` builds the `.xlsx` file with near-zero LLM tokens.
+- **Parallel Multi-Subagent Execution (Low-Token & Fast):** Splits LinkedIn Jobs, Naukri/AmbitionBox, and HR email/post lookups across parallel workers using your selected model (**Gemini 4 Hydrogen (Medium)** recommended, or any available model you choose) so raw DOMs stay out of the main context window, while Python `generate_report.py` builds the `.xlsx` file with near-zero LLM tokens.
 - **5-Sheet Excel Report Generator (`generate_report.py`):** Outputs `Summary`, `Applied & Paused`, `External & Queued Leads`, `HR Contacts`, and `Screened Out (HR Filter)` with clickable URLs and color-coded status/recency tags.
 
 ---
