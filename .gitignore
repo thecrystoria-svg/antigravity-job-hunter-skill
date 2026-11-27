@@ -1,0 +1,12 @@
+# Personal data & outputs (never commit to Git)
+*.xlsx
+*.pdf
+*.docx
+*.log
+*.jsonl
+profile.md
+job-profile.json
+logs/
+outputs/
+__pycache__/
+*.pyc
