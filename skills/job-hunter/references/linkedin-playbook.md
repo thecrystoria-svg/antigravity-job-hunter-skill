@@ -20,7 +20,7 @@
 - **Unresponsive Next/Submit Button:** If `locator.click()` on `Next` or `Submit application` does not advance, focus the button and press `Enter`.
 - **Mandatory Resume Verification:** On `4/4 Review your application`, always read the selected PDF filename before clicking `Submit application`.
 
-## 4. Extracting HR Emails & Hiring Team
-- Check the **"Meet the hiring team"** card on the job page for recruiter name, title, and LinkedIn profile URL.
-- Scan the `"About the job"` text for any email addresses (`@company.com`) or phone numbers.
-- For city-specific HR email sweeps, also search LinkedIn **Posts** (`Past Month`) for `<city> hiring <role> @` to surface direct recruiter emails.
+## 4. Extracting HR Emails & Mining LinkedIn Posts
+- **Job Card & JD Sweep:** Check the **"Meet the hiring team"** card for recruiter name, title, and LinkedIn profile URL, and regex-scan `"About the job"` for any email addresses (`@company.com`) or phone numbers.
+- **LinkedIn Posts Content Sweep:** On every job search batch, also run a LinkedIn **Posts** search (`https://www.linkedin.com/search/results/content/?keywords=<role>%20<city>%20hiring%20%40&datePosted=%22past-week%22`) to capture direct recruiter posts containing HR email IDs for relevant companies (including companies with External-Apply roles).
+- **No-Fabrication Rule:** Only record email IDs directly observed in a JD, LinkedIn post, or official company page. If no email is published, record the recruiter's LinkedIn profile URL.

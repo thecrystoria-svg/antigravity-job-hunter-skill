@@ -65,7 +65,17 @@ Save confirmed answers in a local scratch/profile note (`profile.md`) for the se
 
 ---
 
-## Phase 3: Deep HR-Calibrated Search & Apply Loop
+## Phase 3: Parallel Multi-Subagent Execution & Low-Token Mode
+
+To run faster while keeping token usage low, split independent work across parallel subagents (using `Model: "flash"` for browser workers) so raw page DOMs never bloat the Lead Agent's context:
+
+1. **Worker A (`browser`, `flash`) — LinkedIn Jobs & Easy Apply:** Runs `Past 24h` / `Past Week` job searches, reads full JDs, executes sequential Easy Apply, and captures Hiring Team profiles + JD emails.
+2. **Worker B (`browser`, `flash`) — Naukri.com & AmbitionBox (when Naukri is enabled):** Runs on a separate origin (`naukri.com` / `ambitionbox.com`) in parallel with Worker A with zero LinkedIn tab collision.
+3. **Worker C (HR Email & Post Miner):** Searches LinkedIn **Posts** (`"hiring" <role> <city> "@"` / `"<company>" "hr" OR "talent" "@"`) and public company pages for HR email IDs of every matching/relevant company—especially External-Pending companies. Never fabricate unverified emails; if no public email exists, log the recruiter's LinkedIn profile URL.
+   - *Note:* Avoid running two `browser` subagents aggressively on the same domain (`linkedin.com`) at the exact same second to prevent tab collisions or rate-limits; run LinkedIn Posts mining either via `search_web` in parallel or immediately after/between Job batches.
+4. **Lead Agent (Orchestrator):** Holds only compact JSON summaries, enforces the **Zero-Guessing Pause**, and runs `scripts/generate_report.py` to build the `.xlsx` workbook.
+
+### Deep HR-Calibrated Search & Apply Rules
 
 For every candidate job:
 1. **Prioritize Recency:** Search `Past 24 hours` first, then `Past Week` (expand to `Past Month` only for smaller tier-2 cities). Flag `<24h` postings as `NEW (<24h)`.
@@ -77,9 +87,9 @@ For every candidate job:
 4. **Zero-Guessing Screening Rule:**
    - Answer only questions explicitly covered by the user's confirmed `profile.md` defaults.
    - If **any unfamiliar or domain-specific question** appears, **PAUSE immediately** (do not guess, do not submit), report the exact question(s) and job details to the user, and wait for their answer.
-5. **Extract HR Contacts & External Leads:**
-   - Capture any HR/recruiter name, email address, phone number, or LinkedIn profile URL from the JD, Hiring Team card, or LinkedIn Posts.
-   - Log strong-fit External-Apply jobs as `External - Pending` with direct URLs so the user can apply on the company portal.
+5. **Auto-Capture Posts, HR Emails & External Leads:**
+   - On every search, capture any HR/recruiter name, email address, phone number, or LinkedIn profile URL from the JD, Hiring Team card, and LinkedIn Posts.
+   - Log strong-fit External-Apply jobs as `External - Pending` with direct URLs and extracted HR emails for direct outreach.
 
 ---
 
