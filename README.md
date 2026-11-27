@@ -69,9 +69,9 @@ cp -r ~/.gemini/config/skills/job-hunter-pack/skills/job-hunter ~/.gemini/config
 - **Full Onboarding + Audit + Search:**  
   `"Analyze my resume, open LinkedIn and Naukri, score my profile for ATS & recruiter search, and start applying to matching roles."`
 - **City-Specific + Company Exclusion + HR Emails:**  
-  `"Find jobs only in Udaipur for Bank/NBFC and Chief of Staff roles, skip Bajaj, extract HR emails, Easy Apply fast, and build an Excel report."`
-- **Global Remote MNCs:**  
-  `"Find remote Chief of Staff, Business Operations, and GRC roles at large foreign MNCs, match my resume per JD, and generate the report."`
+  `"Find jobs only in <Target City> for <Target Roles>, skip <Excluded Company>, extract HR emails, Easy Apply fast, and build an Excel report."`
+- **Global Remote Roles:**  
+  `"Find remote <Target Roles> at large international companies, match my resume per JD, and generate the report."`
 
 ---
 
